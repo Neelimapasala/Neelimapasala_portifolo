@@ -464,6 +464,123 @@
         @media(max-width:1200px) { .projects-grid{grid-template-columns:repeat(2,1fr)} .certs-grid{grid-template-columns:repeat(2,1fr)} }
         @media(max-width:1024px) { .hero-content,.about-content,.contact-content{grid-template-columns:1fr;gap:3rem} .hero-text h1{font-size:3.5rem} .section-title{font-size:2.5rem} .section-header-flex h2{font-size:2.5rem} .floating-badge{display:none} }
         @media(max-width:768px) { nav{padding:1.2rem 5%} .nav-links{gap:1.2rem;font-size:.72rem} .hero-text h1{font-size:2.5rem} .hero-stats{grid-template-columns:1fr} .cta-buttons{flex-direction:column} .section-title{font-size:2rem} .section-header-flex h2{font-size:2rem} .skills-grid{grid-template-columns:1fr} .projects-grid{grid-template-columns:1fr} .certs-grid{grid-template-columns:1fr} .section-gif{width:40px;height:40px} }
+
+        /* ── AI CHATBOT (Neelima's Assistant · RAG) ── */
+        .chat-toggle {
+            position:fixed; left:2vw; bottom:2vw; z-index:900;
+            width:66px; height:66px; border-radius:50%; border:none; cursor:pointer;
+            background:linear-gradient(135deg,var(--accent),var(--accent-purple));
+            display:flex; align-items:center; justify-content:center;
+            box-shadow:0 10px 30px rgba(0,217,255,.4), 0 0 0 0 rgba(0,217,255,.5);
+            animation:chatPulse 2.6s infinite;
+            transition:transform .3s;
+        }
+        .chat-toggle:hover { transform:scale(1.08) translateY(-3px); }
+        .chat-toggle i { font-size:1.6rem; color:#fff; }
+        .chat-toggle .chat-toggle-close { display:none; }
+        .chat-toggle.open .chat-toggle-open { display:none; }
+        .chat-toggle.open .chat-toggle-close { display:block; }
+        @keyframes chatPulse {
+            0%   { box-shadow:0 10px 30px rgba(0,217,255,.4), 0 0 0 0 rgba(0,217,255,.45); }
+            70%  { box-shadow:0 10px 30px rgba(0,217,255,.4), 0 0 0 16px rgba(0,217,255,0); }
+            100% { box-shadow:0 10px 30px rgba(0,217,255,.4), 0 0 0 0 rgba(0,217,255,0); }
+        }
+        .chat-badge {
+            position:absolute; top:-4px; right:-4px; background:var(--accent-pink);
+            color:#fff; font-family:'Space Mono',monospace; font-size:.65rem; font-weight:700;
+            padding:.2rem .45rem; border-radius:10px; border:2px solid var(--primary);
+        }
+        .chat-window {
+            position:fixed; left:2vw; bottom:calc(2vw + 82px); z-index:900;
+            width:370px; max-width:90vw; height:520px; max-height:70vh;
+            background:rgba(15,20,50,.98); backdrop-filter:blur(20px);
+            border:1px solid rgba(0,217,255,.25); border-radius:20px;
+            box-shadow:0 25px 60px rgba(0,0,0,.55), 0 0 40px rgba(0,217,255,.12);
+            display:flex; flex-direction:column; overflow:hidden;
+            opacity:0; transform:translateY(20px) scale(.96); pointer-events:none;
+            transition:opacity .25s ease, transform .25s ease;
+        }
+        .chat-window.open { opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+        .chat-header {
+            display:flex; align-items:center; gap:.8rem; padding:1rem 1.2rem;
+            background:linear-gradient(135deg,rgba(0,217,255,.15),rgba(139,92,246,.15));
+            border-bottom:1px solid rgba(0,217,255,.18);
+        }
+        .chat-avatar {
+            width:42px; height:42px; border-radius:50%; flex-shrink:0;
+            background:linear-gradient(135deg,var(--accent),var(--accent-purple));
+            display:flex; align-items:center; justify-content:center; font-size:1.2rem; color:#fff;
+            position:relative;
+        }
+        .chat-avatar::after {
+            content:''; position:absolute; bottom:0; right:0; width:11px; height:11px; border-radius:50%;
+            background:#43e97b; border:2px solid rgba(15,20,50,1);
+        }
+        .chat-header-text { flex:1; min-width:0; }
+        .chat-header-text h4 { font-family:'Playfair Display',serif; font-size:1rem; color:#fff; margin-bottom:.15rem; }
+        .chat-header-text span { font-family:'Space Mono',monospace; font-size:.68rem; color:var(--accent); }
+        .chat-close-btn { background:none; border:none; color:var(--text-secondary); font-size:1.1rem; cursor:pointer; padding:.3rem; }
+        .chat-close-btn:hover { color:var(--accent); }
+        .chat-messages {
+            flex:1; overflow-y:auto; padding:1.1rem; display:flex; flex-direction:column; gap:.9rem;
+        }
+        .chat-messages::-webkit-scrollbar { width:5px; }
+        .chat-messages::-webkit-scrollbar-thumb { background:rgba(0,217,255,.3); border-radius:10px; }
+        .chat-msg { display:flex; gap:.6rem; max-width:92%; animation:msgIn .3s ease; }
+        @keyframes msgIn { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+        .chat-msg.bot { align-self:flex-start; }
+        .chat-msg.user { align-self:flex-end; flex-direction:row-reverse; }
+        .chat-msg-icon {
+            width:28px; height:28px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+            font-size:.78rem; margin-top:.1rem;
+        }
+        .chat-msg.bot .chat-msg-icon { background:linear-gradient(135deg,var(--accent),var(--accent-purple)); color:#fff; }
+        .chat-msg.user .chat-msg-icon { background:rgba(0,217,255,.15); color:var(--accent); border:1px solid rgba(0,217,255,.3); }
+        .chat-bubble {
+            padding:.7rem 1rem; border-radius:14px; font-size:.85rem; line-height:1.6; font-weight:600;
+            color:var(--text-secondary); white-space:pre-wrap;
+        }
+        .chat-msg.bot .chat-bubble { background:rgba(0,217,255,.08); border:1px solid rgba(0,217,255,.15); border-top-left-radius:4px; }
+        .chat-msg.user .chat-bubble { background:linear-gradient(135deg,rgba(0,217,255,.22),rgba(139,92,246,.22)); color:#fff; border-top-right-radius:4px; }
+        .chat-source {
+            margin-top:.5rem; display:flex; align-items:center; gap:.4rem;
+            font-family:'Space Mono',monospace; font-size:.62rem; color:var(--text-muted);
+        }
+        .chat-source i { color:var(--accent); }
+        .chat-typing { display:flex; gap:4px; padding:.4rem 0; }
+        .chat-typing span { width:6px; height:6px; border-radius:50%; background:var(--accent); animation:typingBounce 1.2s infinite; }
+        .chat-typing span:nth-child(2) { animation-delay:.15s; }
+        .chat-typing span:nth-child(3) { animation-delay:.3s; }
+        @keyframes typingBounce { 0%,60%,100%{transform:translateY(0);opacity:.4;} 30%{transform:translateY(-5px);opacity:1;} }
+        .chat-suggestions {
+            display:flex; flex-wrap:wrap; gap:.5rem; padding:0 1.1rem 1rem;
+            border-bottom:1px solid rgba(0,217,255,.1);
+        }
+        .chat-chip {
+            background:rgba(0,217,255,.08); border:1px solid rgba(0,217,255,.2); color:var(--accent);
+            font-family:'Space Mono',monospace; font-size:.68rem; padding:.4rem .8rem; border-radius:20px;
+            cursor:pointer; transition:all .25s; white-space:nowrap;
+        }
+        .chat-chip:hover { background:var(--accent); color:var(--primary); transform:translateY(-2px); }
+        .chat-input-row {
+            display:flex; align-items:center; gap:.6rem; padding:.9rem 1rem;
+            border-top:1px solid rgba(0,217,255,.15); background:rgba(0,0,0,.15);
+        }
+        .chat-input-row input {
+            flex:1; background:rgba(0,217,255,.06); border:1px solid rgba(0,217,255,.2); border-radius:24px;
+            padding:.7rem 1.1rem; color:#fff; font-family:'DM Sans',sans-serif; font-size:.85rem; outline:none;
+        }
+        .chat-input-row input:focus { border-color:var(--accent); background:rgba(0,217,255,.1); }
+        .chat-send-btn {
+            width:40px; height:40px; border-radius:50%; border:none; cursor:pointer; flex-shrink:0;
+            background:linear-gradient(135deg,var(--accent),var(--accent-pink)); color:#fff;
+            display:flex; align-items:center; justify-content:center; transition:transform .2s;
+        }
+        .chat-send-btn:hover { transform:scale(1.08); }
+        @media(max-width:768px) {
+            .chat-toggle { width:56px; height:56px; left:4vw; bottom:4vw; }
+            .chat-window { left:3vw; right:3vw; width:auto; bottom:calc(4vw + 70px); height:65vh; }
+        }
     </style>
 </head>
 <body>
@@ -506,6 +623,34 @@
     <rect x="64" y="118" width="12" height="20" rx="6" fill="#C4B5FD"/>
 </svg>
 
+<!-- AI CHATBOT — Neelima's Assistant (RAG over this page) -->
+<button class="chat-toggle" id="chatToggle" aria-label="Ask Neelima's Assistant">
+    <i class="fas fa-robot chat-toggle-open"></i>
+    <i class="fas fa-times chat-toggle-close"></i>
+    <span class="chat-badge">AI</span>
+</button>
+
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+        <div class="chat-header-text">
+            <h4>Neelima's Assistant</h4>
+            <span><i class="fas fa-bolt"></i> RAG-powered · answers from this page</span>
+        </div>
+        <button class="chat-close-btn" id="chatCloseBtn" aria-label="Close chat"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-suggestions" id="chatSuggestions">
+        <button class="chat-chip" data-q="What are Neelima's top skills?">Top skills</button>
+        <button class="chat-chip" data-q="Tell me about her GenAI and RAG projects">GenAI / RAG projects</button>
+        <button class="chat-chip" data-q="What is her work experience?">Work experience</button>
+        <button class="chat-chip" data-q="How can I contact her?">Contact info</button>
+    </div>
+    <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Ask about my skills, projects, experience…" autocomplete="off">
+        <button class="chat-send-btn" id="chatSendBtn" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
 
 <!-- NAV -->
 <nav>
@@ -1743,6 +1888,238 @@ document.getElementById('sendBtn').addEventListener('click',e=>{
         btn.style.background='';
     },3500);
 });
+</script>
+
+<!-- ── NEELIMA'S ASSISTANT — lightweight RAG chatbot over this page's content ── -->
+<script>
+(function(){
+    // ── 1. KNOWLEDGE BASE — chunks retrieved straight from this page's sections ──
+    const KB = [
+        { id:"about", section:"About", keywords:["who","about","yourself","introduce","background","bio","postgraduate","data science postgraduate"],
+          answer:"I'm Neelima Pasala, a Data Science postgraduate from Vellore Institute of Technology, Chennai. I build intelligent AI systems across Machine Learning, Deep Learning, NLP, Generative AI, and Computer Vision — from RAG pipelines and multi-agent systems to production-ready dashboards and full-stack AI apps." },
+        { id:"focus", section:"About · Current Focus", keywords:["focus","looking for","seeking","job","role","opportunity","hiring","open to work"],
+          answer:"I'm actively seeking full-time roles in AI/ML Engineering, Data Science, Generative AI Development, NLP Engineering, and Data Analytics." },
+        { id:"research-interest", section:"About · Research Interests", keywords:["research interest","interested in","numerical analysis","robotic process automation","rpa"],
+          answer:"My research interests include Numerical Analysis with Neural Networks, Robotic Process Automation, and advanced AI applications in real-world scenarios." },
+        { id:"skills-prog", section:"Skills · Programming", keywords:["programming","software engineering","python","sql","r","dsa","oop","git","github","ci/cd","agile"],
+          answer:"On the programming side: Python, SQL, R, DBMS, DSA, OOP, REST API Design, Git/GitHub, Agile/Scrum, Unit Testing, CI/CD, and system design basics." },
+        { id:"skills-ml", section:"Skills · Machine Learning", keywords:["machine learning","ml","regression","classification","clustering","feature engineering","ensemble","hyperparameter"],
+          answer:"Machine Learning skills: supervised & unsupervised learning, regression, classification, clustering, feature engineering, model training/evaluation, ensemble methods, A/B testing, model deployment, and hyperparameter tuning." },
+        { id:"skills-dl", section:"Skills · Deep Learning", keywords:["deep learning","neural network","cnn","rnn","lstm","gan","transformer","transfer learning"],
+          answer:"Deep Learning: Neural Networks, CNNs, RNNs, LSTMs, GANs, Transformer models, and Transfer Learning." },
+        { id:"skills-nlp", section:"Skills · NLP", keywords:["nlp","natural language processing","text preprocessing","tokenization","tf-idf","ner","sentiment","summarization","embeddings"],
+          answer:"NLP skills: text preprocessing, tokenization, TF-IDF, Named Entity Recognition, sentiment analysis, text classification, text summarization, and word embeddings." },
+        { id:"skills-genai", section:"Skills · GenAI & Agentic AI", keywords:["genai","generative ai","llm","large language model","prompt engineering","rag","langchain","llamaindex","agentic","multi-agent","chatbot","vector database","chromadb","pinecone","faiss","groq","openai","hugging face"],
+          answer:"Generative AI & Agentic AI: LLMs, Prompt Engineering, RAG pipelines, LangChain, LlamaIndex, Agentic AI, Multi-Agent Systems, AI-based chatbot building, Vector Databases (ChromaDB, Pinecone, FAISS), Groq API, OpenAI API, and Hugging Face." },
+        { id:"skills-cv", section:"Skills · Computer Vision", keywords:["computer vision","cv","opencv","object detection","image processing"],
+          answer:"Computer Vision skills: OpenCV, Object Detection, and Image Processing." },
+        { id:"skills-data", section:"Skills · Data Engineering", keywords:["data engineering","big data","etl","elt","data pipeline","spark","kafka","airflow","hadoop"],
+          answer:"Data Engineering & Big Data: data pipelines, ETL/ELT, data cleaning & transformation, data warehousing, Apache Spark, Kafka, Airflow, and Hadoop." },
+        { id:"skills-cloud", section:"Skills · Cloud & MLOps", keywords:["cloud","mlops","aws","azure","gcp","docker","kubernetes","mlflow","model monitoring"],
+          answer:"Cloud & MLOps: AWS, Microsoft Azure, GCP, Docker, Kubernetes basics, MLflow, model monitoring, and CI/CD pipelines." },
+        { id:"skills-db", section:"Skills · Databases", keywords:["database","mysql","postgresql","sqlite","mongodb","nosql","vector database"],
+          answer:"Databases: SQL, MySQL, PostgreSQL, SQLite, MongoDB (NoSQL), and vector databases." },
+        { id:"skills-frameworks", section:"Skills · Frameworks", keywords:["framework","library","scikit-learn","tensorflow","pytorch","spacy","nltk","fastapi","flask","mern"],
+          answer:"Frameworks & Libraries: Scikit-learn, TensorFlow, PyTorch, Hugging Face, spaCy, NLTK, OpenCV, FastAPI, Flask, and the MERN stack." },
+        { id:"skills-viz", section:"Skills · Visualization", keywords:["visualization","power bi","tableau","excel","eda","statistical analysis","hypothesis testing"],
+          answer:"Data Visualization & Analysis: Power BI, Tableau, Excel, Exploratory Data Analysis, Statistical Analysis, and Probability & Hypothesis Testing." },
+        { id:"strengths", section:"Core Strengths", keywords:["strength","strengths","soft skill","how do you work","work style","collaboration","communication","adaptability","time management"],
+          answer:"My core strengths: Problem Solving, Analytical Thinking, Team Collaboration, Communication, Adaptability, Time Management, Cross-Functional Collaboration, and being a Fast Learner." },
+        { id:"proj-rag", section:"Project · Multi-Agent RAG System", keywords:["rag","retrieval augmented generation","multi-agent rag","hallucination","citation"],
+          answer:"Multi-Agent RAG System — an enterprise-grade RAG pipeline with 3 agents (Retriever, Verifier, Generator) that ensures every response is grounded in verified sources, eliminating hallucinations with 100% citation coverage. Built with Python, LangChain, Vector DB, Transformers, and LLMs." },
+        { id:"proj-healthai", section:"Project · HealthAI", keywords:["healthai","medical assistant","health","skin condition","symptom"],
+          answer:"HealthAI — an intelligent medical assistant that analyzes skin conditions and body symptoms and gives insights, home remedies, medications, and specialist recommendations. Built with JavaScript and Groq's llama-3.3-70b-versatile model." },
+        { id:"proj-transport", section:"Project · Transport Demand Prediction", keywords:["transport demand","capstone","mobiticket","bus","random forest","nairobi"],
+          answer:"Transport Demand Prediction — my M.Sc. Data Science Capstone, predicting seat demand for Mobiticket across 14 bus routes into Nairobi. Built a Random Forest Regressor achieving RMSE ≈ 5.10 and R² ≈ 0.89, with full EDA and hyperparameter tuning." },
+        { id:"proj-quickpark", section:"Project · QuickPark", keywords:["quickpark","parking","anpr","license plate","yolo","smart parking"],
+          answer:"QuickPark — a smart parking Android app using YOLO + OCR-based ANPR to detect available slots and read license plates in real time, achieving 88.5% ANPR accuracy and cutting search time by 40%." },
+        { id:"proj-soil", section:"Project · Soil Analysis Expert System", keywords:["soil","agritech","crop","fertilizer","expert system"],
+          answer:"Soil Analysis Expert System — an AI expert system using 781 survey points across 16 soil parameters, with Decision Tree & regression models to recommend crops, fertilizers, and water management." },
+        { id:"proj-genaimapper", section:"Project · GenAI Mapper", keywords:["genai mapper","knowledge graph","flan-t5"],
+          answer:"GenAI Mapper — a full-stack platform that turns unstructured technical content into interactive knowledge graphs using FLAN-T5 for summarization and a custom NLP pipeline, cutting manual effort by 60%. Built with React, Node.js, and D3.js." },
+        { id:"proj-inpaint", section:"Project · Image Inpainting GANs", keywords:["inpainting","gan","image reconstruction"],
+          answer:"Image Inpainting using GANs — a Context Encoder GAN that reconstructs missing image regions with high visual fidelity, outperforming traditional interpolation methods by 30%+." },
+        { id:"proj-mllab", section:"Project · ML Lab Experiments", keywords:["ml lab","svm","k-means","dbscan","coursework"],
+          answer:"Machine Learning Lab Experiments — M.Sc. coursework covering preprocessing, feature scaling, SVM tuning (~96% CV accuracy), K-Means & DBSCAN clustering, and regression models." },
+        { id:"proj-codementor", section:"Project · CodeMentor AI", keywords:["codementor","coding assistant","code suggestion"],
+          answer:"CodeMentor AI — a production-deployed AI coding assistant powered by LLMs, giving context-aware code suggestions, debugging help, and multi-language explanations via a REST API backend." },
+        { id:"proj-lu", section:"Project · LU Decomposition", keywords:["lu decomposition","hurricane","weather prediction","linear algebra"],
+          answer:"LU Decomposition: Weather & Hurricane Prediction — an academic project applying LU matrix factorization to Numerical Weather Prediction, including a Hurricane Ian 2022 case study, built with Python and SciPy." },
+        { id:"proj-disaster-tweet", section:"Project · Disaster Prediction from Twitter", keywords:["disaster prediction","twitter classifier","tf-idf classification"],
+          answer:"Disaster Prediction from Twitter — a high-precision NLP binary classifier detecting real disaster events from Twitter streams in real time using TF-IDF and supervised ML." },
+        { id:"proj-ride", section:"Project · Ride-Sharing Analytics", keywords:["ride sharing","ride-sharing","clustering analytics"],
+          answer:"Ride-Sharing Analytics — EDA and K-Means clustering on 5,000+ ride records to uncover demand patterns and customer segments for route optimisation." },
+        { id:"proj-twittersent", section:"Project · Twitter Sentiment Analysis", keywords:["twitter sentiment","sentiment analysis pipeline","internzlearn sentiment"],
+          answer:"Twitter Sentiment Analysis Pipeline — an end-to-end NLP pipeline built during my AI & ML internship at Internzlearn, classifying tweet sentiment at scale using NLTK and spaCy." },
+        { id:"proj-zeai-chat", section:"Project · ZeAI Soft Chatbot", keywords:["zeai","zeai soft","customer support chatbot","fastapi chatbot","chromadb"],
+          answer:"AI Customer Support Chatbot (ZeAI Soft) — a RAG chatbot built during my AI Engineer internship, using FastAPI, ChromaDB, Groq LLaMA-3, and sentence-transformers, with a live chat widget and a real-time analytics dashboard." },
+        { id:"proj-ecommerce", section:"Project · E-commerce Support Agent", keywords:["e-commerce support","support resolution agent","ticket"],
+          answer:"E-commerce Support Resolution Agent — an AI-powered multi-agent system that categorizes, prioritizes, and resolves e-commerce support tickets using LLM integration." },
+        { id:"proj-bugdetect", section:"Project · AI Bug Detection Agent", keywords:["bug detection","code review","anthropic api","vulnerability"],
+          answer:"AI Bug Detection Agent — an AI-powered code review tool built on the Anthropic API with a cybersecurity-themed UI, an Express.js backend, and GitHub repo import to scan codebases for bugs and vulnerabilities." },
+        { id:"proj-querymind", section:"Project · QueryMind", keywords:["querymind","sql agent","natural language sql","text to sql"],
+          answer:"QueryMind — a Natural Language SQL Agent that lets anyone ask database questions in plain English; an LLM agent writes and runs the SQL and returns a readable answer, with a live schema browser." },
+        { id:"proj-tiger", section:"Project · Tiger vs Jaguar Classification", keywords:["tiger","jaguar","image classification","cnn classification"],
+          answer:"Tiger vs Jaguar Image Classification — a CNN-based deep learning model using transfer learning and data augmentation to distinguish tigers from jaguars." },
+        { id:"proj-burger", section:"Project · Burger Billing System", keywords:["burger billing","billing system","automation project"],
+          answer:"Burger Billing System — a fully automated Python-based billing system streamlining order processing, inventory tracking, and payments, built during my Internzlearn internship." },
+        { id:"proj-docmind", section:"Project · DocMind AI", keywords:["docmind","document intelligence","document q&a","upload document"],
+          answer:"DocMind AI — a document intelligence platform where you upload any document and get instant AI-powered answers, summaries, and analysis, powered by the Groq API." },
+        { id:"proj-cancer", section:"Project · Breast Cancer Detection", keywords:["breast cancer","xgboost","healthcare ml","cancer detection"],
+          answer:"AI-Driven Breast Cancer Detection — an ML pipeline for breast cancer stage prediction with automated report generation, using XGBoost." },
+        { id:"proj-nlpexp", section:"Project · NLP Experiments", keywords:["nlp experiments","tokenization notebooks"],
+          answer:"Natural Language Processing Experiments — a repository of NLP experiments covering tokenization, embeddings, text classification, and NER." },
+        { id:"proj-pdf", section:"Project · PDF Facts Analyzer", keywords:["pdf facts","pdf analyzer","fact extraction"],
+          answer:"Project PDF Facts Analyzer — a full-stack app that intelligently extracts requested facts from PDF documents by combining document parsing with NLP." },
+        { id:"proj-smartmart", section:"Project · SmartMart AI Enterprise", keywords:["smartmart","retail analytics","enterprise dashboard"],
+          answer:"SmartMart AI Enterprise — an enterprise retail analytics dashboard with a database comparison feature for benchmarking datasets side by side." },
+        { id:"proj-disasterintel", section:"Project · DisasterIntel", keywords:["disasterintel","disaster management platform"],
+          answer:"DisasterIntel — a 14-section disaster-management platform covering early warning, response coordination, resource tracking, and post-event analysis." },
+        { id:"proj-agriai", section:"Project · AgriAI", keywords:["agriai","plant disease","leaf photo"],
+          answer:"AgriAI — a plant disease diagnosis web app using a vision-capable LLM to identify diseases from leaf photos and recommend treatment in real time." },
+        { id:"proj-autism", section:"Project · Autism Assessment Tool", keywords:["autism","screening tool","assessment"],
+          answer:"Autism Assessment Tool (V2) — an ML-assisted autism screening tool that walks users through a questionnaire and gives a data-driven likelihood assessment." },
+        { id:"proj-vault", section:"Project · ProjectVault", keywords:["projectvault","final year project generator","idea generation"],
+          answer:"ProjectVault — an AI platform that helps students generate final-year project ideas end to end: novelty scoring, idea generation, code-skeleton generation, and an AI chatbot guiding idea → implementation." },
+        { id:"proj-promptopt", section:"Project · Prompt AI Optimizer", keywords:["prompt optimizer","prompt engineering tool","prompt scoring"],
+          answer:"Prompt AI Optimizer — a React tool that auto-detects a prompt's domain and scores it for clarity, specificity, and actionability, with a chat assistant and analytics dashboard." },
+        { id:"projects-count", section:"Projects Overview", keywords:["how many projects","project count","total projects","portfolio size"],
+          answer:"I've built 29+ projects spanning GenAI, NLP, Computer Vision, Machine Learning, Full-Stack, and Math/CS — all on my GitHub." },
+        { id:"certs", section:"Certifications", keywords:["certification","certificate","certified","credential"],
+          answer:"I hold 7 verified certifications: an AI & ML internship certificate and a Python projects certificate (Internzlearn), Data Analytics virtual experience programs from TATA Group and Deloitte (via Forage), Interactive Data Visualization (VIT Chennai), Introduction to IoT (NPTEL/IIT), and Generative AI Fundamentals." },
+        { id:"research", section:"Research", keywords:["research paper","publication","paper","numerical analysis paper","rpa literature review"],
+          answer:"I have two research works: 'A Numerical Analysis of Magnetohydrodynamics on Casson Ternary Hybrid Nanofluid Flow... using Artificial Neural Networks', and a 'Literature Review on Robotic Process Automation (RPA)'." },
+        { id:"exp-zeai", section:"Experience · ZeAI Soft", keywords:["zeai soft experience","ai engineer intern","latest job","current job","recent internship"],
+          answer:"AI Engineer Intern at ZeAI Soft Pvt Ltd, Chennai (Jun 2026 – Jul 2026): engineered a RAG-based AI customer support chatbot with FastAPI, ChromaDB, Groq LLaMA-3, and sentence-transformers, plus a live chat widget and an analytics dashboard." },
+        { id:"exp-dyashin", section:"Experience · Dyashin Technosoft", keywords:["dyashin","data analyst intern"],
+          answer:"Data Analyst Intern at Dyashin Technosoft, Bengaluru (May 2025 – Aug 2025): did data preprocessing and EDA on business datasets, built interactive dashboards, and delivered insights that influenced business strategy." },
+        { id:"exp-internzlearn", section:"Experience · Internzlearn", keywords:["internzlearn experience","first internship","ai ml intern"],
+          answer:"AI & ML Intern at Internzlearn, Bengaluru (Jan 2024 – Apr 2024): built an end-to-end Twitter sentiment analysis pipeline and a Python-based automated Burger Billing System." },
+        { id:"experience-general", section:"Experience Overview", keywords:["work experience","experience","internships","career history"],
+          answer:"My experience: AI Engineer Intern at ZeAI Soft Pvt Ltd (2026), Data Analyst Intern at Dyashin Technosoft (2025), and AI & ML Intern at Internzlearn (2024)." },
+        { id:"education", section:"Education", keywords:["education","degree","university","college","study","academic","msc","bsc"],
+          answer:"Education: M.Sc. Data Science at Vellore Institute of Technology, Chennai (2024–2026); B.Sc. Statistics at Yogi Vemana University, Kadapa (2022–2024); Intermediate (MPC) at Geethanjali Junior College (2019–2022); Secondary School at Ravindra Bharathi School (2018–2019)." },
+        { id:"contact", section:"Contact", keywords:["contact","email","phone","reach","hire","linkedin","github","location","chennai"],
+          answer:"You can reach me at pasalaneelima2004@gmail.com or +91 6303373230. I'm on LinkedIn (linkedin.com/in/neelima-pasala-1a90052a9) and GitHub (github.com/Neelimapasala), and I'm based in Chennai, Tamil Nadu, India." },
+        { id:"resume", section:"Resume", keywords:["resume","cv","download resume"],
+          answer:"You can preview or download my resume from the Resume section at the top of this page (PasalaNeelima_Resume.pdf)." }
+    ];
+
+    // ── 2. RETRIEVAL — score each KB chunk against the query, return the best match(es) ──
+    function tokenize(str){
+        return str.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(Boolean);
+    }
+
+    function scoreChunk(queryTokens, chunk){
+        let score = 0;
+        const haystack = (chunk.keywords.join(" ") + " " + chunk.section + " " + chunk.answer).toLowerCase();
+        chunk.keywords.forEach(kw=>{
+            if(queryTokens.some(t=>kw.includes(t) || t.includes(kw))) score += kw.split(" ").length >= 2 ? 3 : 2;
+        });
+        queryTokens.forEach(t=>{
+            if(t.length>2 && haystack.includes(t)) score += 1;
+        });
+        return score;
+    }
+
+    function retrieve(query){
+        const qTokens = tokenize(query);
+        const scored = KB.map(chunk=>({chunk, score:scoreChunk(qTokens, chunk)}))
+                          .filter(x=>x.score>0)
+                          .sort((a,b)=>b.score-a.score);
+        return scored.slice(0,2).map(x=>x.chunk);
+    }
+
+    function generateAnswer(query){
+        const matches = retrieve(query);
+        if(matches.length===0){
+            return {
+                text:"I couldn't find that on this page. Try asking about my skills, projects (like the RAG system, QuickPark, or the ZeAI Soft chatbot), experience, certifications, education, or how to contact me.",
+                sources:[]
+            };
+        }
+        const text = matches.map(m=>m.answer).join("\n\n");
+        const sources = matches.map(m=>m.section);
+        return { text, sources };
+    }
+
+    // ── 3. UI WIRING ──
+    const toggle = document.getElementById('chatToggle');
+    const win = document.getElementById('chatWindow');
+    const closeBtn = document.getElementById('chatCloseBtn');
+    const messages = document.getElementById('chatMessages');
+    const input = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('chatSendBtn');
+    const suggestions = document.getElementById('chatSuggestions');
+    let greeted = false;
+
+    function addMessage(role, html, sourceLabel){
+        const row = document.createElement('div');
+        row.className = 'chat-msg ' + role;
+        const icon = document.createElement('div');
+        icon.className = 'chat-msg-icon';
+        icon.innerHTML = role==='bot' ? '<i class="fas fa-robot"></i>' : '<i class="fas fa-user"></i>';
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-bubble';
+        bubble.textContent = html;
+        if(sourceLabel && sourceLabel.length){
+            const src = document.createElement('div');
+            src.className = 'chat-source';
+            src.innerHTML = '<i class="fas fa-database"></i> Source: ' + sourceLabel.join(' · ');
+            bubble.appendChild(src);
+        }
+        row.appendChild(icon);
+        row.appendChild(bubble);
+        messages.appendChild(row);
+        messages.scrollTop = messages.scrollHeight;
+    }
+
+    function showTyping(){
+        const row = document.createElement('div');
+        row.className = 'chat-msg bot';
+        row.id = 'typingRow';
+        row.innerHTML = '<div class="chat-msg-icon"><i class="fas fa-robot"></i></div><div class="chat-bubble"><div class="chat-typing"><span></span><span></span><span></span></div></div>';
+        messages.appendChild(row);
+        messages.scrollTop = messages.scrollHeight;
+    }
+    function removeTyping(){
+        const row = document.getElementById('typingRow');
+        if(row) row.remove();
+    }
+
+    function handleQuery(q){
+        if(!q || !q.trim()) return;
+        addMessage('user', q);
+        input.value = '';
+        showTyping();
+        setTimeout(()=>{
+            removeTyping();
+            const result = generateAnswer(q);
+            addMessage('bot', result.text, result.sources);
+        }, 500 + Math.random()*400);
+    }
+
+    toggle.addEventListener('click', ()=>{
+        const isOpen = win.classList.toggle('open');
+        toggle.classList.toggle('open', isOpen);
+        if(isOpen){
+            input.focus();
+            if(!greeted){
+                greeted = true;
+                addMessage('bot', "Hi! I'm Neelima's Assistant 🤖 — ask me anything about her skills, projects, experience, certifications, or how to get in touch. I answer using the content on this page.");
+            }
+        }
+    });
+    closeBtn.addEventListener('click', ()=>{
+        win.classList.remove('open');
+        toggle.classList.remove('open');
+    });
+    sendBtn.addEventListener('click', ()=>handleQuery(input.value));
+    input.addEventListener('keydown', e=>{ if(e.key==='Enter') handleQuery(input.value); });
+    suggestions.querySelectorAll('.chat-chip').forEach(chip=>{
+        chip.addEventListener('click', ()=>handleQuery(chip.dataset.q));
+    });
+})();
 </script>
 </body>
 </html>
