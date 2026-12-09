@@ -621,8 +621,26 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 @media(max-width:850px){.portfolio-menu{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#080d1c;padding:1.2rem 5%;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.nav-links.menu-open{display:grid}.hero-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-image{width:min(85%,340px)}section{padding:3.5rem 5%}#projects{padding:3.5rem 5%!important}.hero-text .tagline{font-size:1rem}.robot-mascot{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.fade-in{opacity:1!important;transform:none!important}}
 </style>
-</head>
+
+<style>
+/* Cinematic editorial direction — layered over the existing 3D design */
+:root{--primary:#090909;--secondary:#141414;--accent:#d6fa79;--accent-purple:#d6fa79;--accent-pink:#d6fa79;--text-primary:#f5f5ef;--text-secondary:#c4c4bf;--text-muted:#a3a39e}
+body{background:#090909}.animated-bg .gradient-orb{display:none}.grid-overlay{opacity:.15}
+nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none;-webkit-text-fill-color:#d6fa79;color:#d6fa79;font-family:'DM Sans',sans-serif}
+.hero{position:relative;isolation:isolate;overflow:hidden}.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 40%,#333e1b55,transparent 52%),linear-gradient(120deg,#090909 45%,#151713)}
+.hero-text h1{font-size:clamp(3.5rem,8vw,7.4rem);font-weight:700;letter-spacing:-.075em;background:none;-webkit-text-fill-color:#f5f5ef;color:#f5f5ef}
+.hero-role{color:#d6fa79}.hero-text .tagline{max-width:650px;color:#c4c4bf}.btn{border-radius:8px}.btn-primary{background:#d6fa79;color:#10120b;box-shadow:none}.btn-secondary{border:1px solid #ffffff35;color:#f5f5ef}.btn-secondary:hover{background:#d6fa79;color:#10120b}
+.hero-image .image-container img{border:1px solid #ffffff25;border-radius:12px;box-shadow:0 24px 80px #0009}.image-container::before{border-color:#d6fa7930}.neural-stage{background:radial-gradient(ellipse,#29321c,#10110e 72%);border-color:#d6fa7930}
+.section-header{text-align:left;border-top:1px solid #ffffff20;padding-top:1.4rem}.section-header-flex{justify-content:flex-start}.section-header-flex h2,.section-title{background:none;-webkit-text-fill-color:#f5f5ef;color:#f5f5ef;font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:-.06em}.section-label{color:#d6fa79;font-size:.72rem}
+.project-card,.skill-category,.cert-card,.research-card,.education-card,.timeline-content,.resume-card,.stat{background:#151515;border:1px solid #ffffff20;border-radius:12px}.project-card:hover,.skill-category:hover,.cert-card:hover,.research-card:hover,.education-card:hover{border-color:#d6fa7980;box-shadow:0 20px 55px #0008}
+.project-card{position:relative}.project-card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,#d6fa7910,transparent 45%);opacity:0;transition:opacity .3s}.project-card:hover::after{opacity:1}
+.stat-number{background:none;-webkit-text-fill-color:#d6fa79;color:#d6fa79}.skill-tag{border-color:#ffffff25}.highlight-box{background:#151515;border-left-color:#d6fa79}.robot-mascot{display:none}
+.cinema-strip{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;border-block:1px solid #ffffff20;padding:1rem 5%;font: .72rem 'Space Mono',monospace;letter-spacing:.12em;color:#c4c4bf}.cinema-strip span:first-child{color:#d6fa79}.cinema-strip span+span::before{content:" / ";color:#777;margin-right:1rem}
+.cinema-progress{position:fixed;top:0;left:0;height:2px;background:#d6fa79;width:0;z-index:2000;pointer-events:none}
+@media(max-width:850px){.hero-text h1{font-size:clamp(3.3rem,11vw,5rem)}.nav-links{background:#101010}.cinema-strip{font-size:.65rem}}
+</style></head>
 <body>
+<div class="cinema-progress" aria-hidden="true"></div>
 
  <!-- Animated Background -->
 <div class="animated-bg">
@@ -746,6 +764,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
     </div>
 </section>
 
+<div class="cinema-strip" aria-hidden="true"><span>SELECTED WORK / AI ENGINEERING</span><span>AGENTIC AI</span><span>COMPUTER VISION</span><span>DATA SCIENCE</span></div>
 <!-- ABOUT -->
 <section id="about" class="fade-in">
     <div class="section-header">
@@ -2178,7 +2197,7 @@ const canvas=document.querySelector('#neural-sphere');if(!canvas)return;const ct
 let w=0,h=0,angle=.4,frame=0,visible=true;
 const nodes=Array.from({length:72},(_,i)=>{const y=1-2*(i+.5)/72;const r=Math.sqrt(1-y*y),a=i*2.399963;return [Math.cos(a)*r,y,Math.sin(a)*r]});
 const links=[];nodes.forEach((a,i)=>nodes.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.48)links.push([i,j])}));
-function paint(){ctx.clearRect(0,0,w,h);const scale=Math.min(w,h)*.34,c=Math.cos(angle),s=Math.sin(angle);const p=nodes.map(([x,y,z])=>{const X=x*c-z*s,Z=x*s+z*c,Y=y*.94-Z*.34,D=y*.34+Z*.94,k=3/(3-D);return [w/2+X*scale*k,h*.46+Y*scale*k,D,k]});links.forEach(([i,j])=>{const a=p[i],b=p[j];ctx.strokeStyle='rgba(109,231,255,'+(.10+.22*((a[2]+b[2]+2)/4))+')';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()});p.sort((a,b)=>a[2]-b[2]).forEach(a=>{ctx.fillStyle=a[2]>.15?'#6de7ff':'#a78bfa';ctx.globalAlpha=.35+.65*(a[2]+1)/2;ctx.beginPath();ctx.arc(a[0],a[1],2*a[3],0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1}
+function paint(){ctx.clearRect(0,0,w,h);const scale=Math.min(w,h)*.34,c=Math.cos(angle),s=Math.sin(angle);const p=nodes.map(([x,y,z])=>{const X=x*c-z*s,Z=x*s+z*c,Y=y*.94-Z*.34,D=y*.34+Z*.94,k=3/(3-D);return [w/2+X*scale*k,h*.46+Y*scale*k,D,k]});links.forEach(([i,j])=>{const a=p[i],b=p[j];ctx.strokeStyle='rgba(214,250,121,'+(.10+.22*((a[2]+b[2]+2)/4))+')';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()});p.sort((a,b)=>a[2]-b[2]).forEach(a=>{ctx.fillStyle=a[2]>.15?'#d6fa79':'#82965b';ctx.globalAlpha=.35+.65*(a[2]+1)/2;ctx.beginPath();ctx.arc(a[0],a[1],2*a[3],0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1}
 function loop(){frame=0;if(!visible||document.hidden||reduced.matches)return;angle+=.007;paint();frame=requestAnimationFrame(loop)}
 function sync(){cancelAnimationFrame(frame);frame=0;paint();if(visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(loop)}
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);sync()}
@@ -2186,5 +2205,6 @@ new ResizeObserver(resize).observe(canvas);new IntersectionObserver(entries=>{vi
 })();
 </script>
 
+<script>(()=>{const bar=document.querySelector('.cinema-progress');let pending=false;function paint(){const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';pending=false}addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(paint)}},{passive:true});addEventListener('resize',paint);paint()})();</script>
 </body>
 </html>
