@@ -1,0 +1,2 @@
+# Local setup
+Install Node.js 22 or newer. Run `npm install`, copy `.env.example` to `.env`, optionally configure your own OpenAI API key, then run `npm start`. Open http://localhost:8000. Without a key the site uses labeled local knowledge search. Never commit the key. Render: build `npm install`, start `npm start`, set environment variables in dashboard. The photo avatar is a depth effect, not lip-synced video. Browser speech recognition availability varies. API billing is separate. Review portfolio knowledge for accuracy before publication.
