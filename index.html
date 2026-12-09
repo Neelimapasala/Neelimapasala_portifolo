@@ -638,6 +638,31 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
 .cinema-strip{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;border-block:1px solid #ffffff20;padding:1rem 5%;font: .72rem 'Space Mono',monospace;letter-spacing:.12em;color:#c4c4bf}.cinema-strip span:first-child{color:#d6fa79}.cinema-strip span+span::before{content:" / ";color:#777;margin-right:1rem}
 .cinema-progress{position:fixed;top:0;left:0;height:2px;background:#d6fa79;width:0;z-index:2000;pointer-events:none}
 @media(max-width:850px){.hero-text h1{font-size:clamp(3.3rem,11vw,5rem)}.nav-links{background:#101010}.cinema-strip{font-size:.65rem}}
+</style><style>
+/* Aurora cinematic portfolio — recruiter-first visual system */
+:root{--primary:#080a18;--secondary:#13172b;--accent:#65e5ff;--accent-purple:#c4a6ff;--accent-pink:#ff83d4;--text-primary:#f7f8ff;--text-secondary:#c4cce0;--text-muted:#aab4cc}
+body{background:#080a18}nav{background:#080a18e8}.logo{color:#65e5ff;-webkit-text-fill-color:#65e5ff}
+.hero::before{background:radial-gradient(ellipse at 78% 24%,#6636c54d,transparent 55%),radial-gradient(ellipse at 15% 75%,#006b9940,transparent 55%),#080a18}
+.hero-text h1{background:linear-gradient(110deg,#fff 15%,#91eaff 45%,#c4a6ff 75%,#ff9bd8);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-role,.section-label{color:#65e5ff}.btn-primary{background:linear-gradient(110deg,#65e5ff,#bca2ff);color:#080a18}.btn-secondary:hover{background:#65e5ff;color:#080a18}
+.hero-image .image-container img{border-color:#a7baff66}.image-container::before{border-color:#c4a6ff55}.neural-stage{background:radial-gradient(ellipse,#25264f,#0a1025 72%);border-color:#a7baff44}
+.cinema-progress{background:linear-gradient(90deg,#65e5ff,#a78bfa,#ff83d4,#ffcf80)}.cinema-strip span:first-child{color:#65e5ff}
+.project-card,.skill-category,.cert-card,.research-card,.education-card,.timeline-content,.resume-card,.stat,.highlight-box{background:linear-gradient(145deg,#171c34,#101326);border-color:#a7baff26}
+.project-card:hover,.skill-category:hover,.cert-card:hover,.research-card:hover,.education-card:hover{border-color:var(--card-accent,#a78bfa);box-shadow:0 20px 55px #0008,0 0 30px #a78bfa18}
+.stat-number{color:#65e5ff;-webkit-text-fill-color:#65e5ff}.highlight-box{border-left-color:#a78bfa}.section-header-flex h2{color:#f7f8ff;-webkit-text-fill-color:#f7f8ff}
+.project-banner{height:clamp(150px,17vw,210px);position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 70% 25%,var(--card-accent),transparent 75%),#11172b!important}
+.project-banner .banner-pattern,.project-banner .banner-glow,.project-banner .banner-icon{display:none}
+.project-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.project-art .orbit{transform-origin:160px 85px;animation:artOrbit 24s linear infinite}
+.project-art .pulse-node{animation:artPulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes artOrbit{to{transform:rotate(360deg)}}@keyframes artPulse{50%{opacity:.45;transform:scale(.75)}}
+.project-card:not(:hover) .project-art .orbit,.project-card:not(:hover) .project-art .pulse-node{animation-play-state:paused}
+.project-art-label{position:absolute;bottom:12px;left:14px;color:#fff;font:600 10px 'Space Mono',monospace;letter-spacing:.12em;background:#080a18b8;padding:5px 8px;border-radius:5px}
+.skill-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,#65e5ff22,#c4a6ff22);color:#a7caff;font-size:24px;border:1px solid #a7baff35}
+.skill-category:nth-child(3n+2) .skill-icon{color:#ff9bd8}.skill-category:nth-child(3n+3) .skill-icon{color:#ffcf80}
+.recruiter-line{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.3rem}.recruiter-line a{color:#c4cce0;text-decoration:none;font-size:.82rem;padding:.45rem .8rem;border:1px solid #a7baff35;border-radius:7px}.recruiter-line a:hover{color:#65e5ff;border-color:#65e5ff}
+@media(max-width:850px){.nav-links{background:#101326}}
+@media(prefers-reduced-motion:reduce){.project-art *{animation:none!important}}
 </style></head>
 <body>
 <div class="cinema-progress" aria-hidden="true"></div>
@@ -733,7 +758,7 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
             <div class="hero-role">Applied AI · Machine Learning · Generative AI</div>
             <h1>Neelima Pasala</h1>
             <p class="tagline">Building intelligent AI systems that solve real-world problems. Specialized in Machine Learning, Deep Learning, NLP, GenAI, and Computer Vision — from RAG pipelines and multi-agent systems to production-ready dashboards and full-stack AI applications.</p>
-            <div class="hero-stats">
+            <div class="recruiter-line"><a href="#projects"><i class="fas fa-layer-group"></i> Explore AI projects</a><a href="#research"><i class="fas fa-flask"></i> Research</a><a href="#experience"><i class="fas fa-briefcase"></i> Experience</a></div><div class="hero-stats">
                 <div class="stat"><div class="stat-number" data-count="29">0</div><div class="stat-label">PROJECTS</div></div>
                 <div class="stat"><div class="stat-number" data-count="2">0</div><div class="stat-label">RESEARCH PAPERS</div></div>
                 <div class="stat"><div class="stat-number" data-count="7">0</div><div class="stat-label">CERTIFICATES</div></div>
@@ -807,17 +832,17 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
     </div>
     <div class="skills-grid">
-        <div class="skill-category"><div class="skill-icon">💻</div><h3>Programming & Software Engineering</h3><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">R</span><span class="skill-tag">DBMS</span><span class="skill-tag">DSA</span><span class="skill-tag">OOP</span><span class="skill-tag">REST API Design</span><span class="skill-tag">Git/GitHub</span><span class="skill-tag">Version Control</span><span class="skill-tag">Agile/Scrum</span><span class="skill-tag">Unit Testing</span><span class="skill-tag">CI/CD</span><span class="skill-tag">System Design Basics</span><span class="skill-tag">Software Design & Documentation</span></div></div>
-        <div class="skill-category"><div class="skill-icon">🤖</div><h3>Machine Learning</h3><div class="skill-tags"><span class="skill-tag">Supervised Learning</span><span class="skill-tag">Unsupervised Learning</span><span class="skill-tag">Regression</span><span class="skill-tag">Classification</span><span class="skill-tag">Clustering</span><span class="skill-tag">Feature Engineering</span><span class="skill-tag">Model Training</span><span class="skill-tag">Model Evaluation</span><span class="skill-tag">Ensemble Methods</span><span class="skill-tag">A/B Testing</span><span class="skill-tag">Model Deployment</span><span class="skill-tag">Hyperparameter Tuning</span></div></div>
-        <div class="skill-category"><div class="skill-icon">🧠</div><h3>Deep Learning</h3><div class="skill-tags"><span class="skill-tag">Neural Networks</span><span class="skill-tag">CNN</span><span class="skill-tag">RNN</span><span class="skill-tag">LSTM</span><span class="skill-tag">GANs</span><span class="skill-tag">Transformer Models</span><span class="skill-tag">Transfer Learning</span></div></div>
-        <div class="skill-category"><div class="skill-icon">📝</div><h3>Natural Language Processing</h3><div class="skill-tags"><span class="skill-tag">Text Preprocessing</span><span class="skill-tag">Tokenization</span><span class="skill-tag">TF-IDF</span><span class="skill-tag">Named Entity Recognition</span><span class="skill-tag">Sentiment Analysis</span><span class="skill-tag">Text Classification</span><span class="skill-tag">Text Summarization</span><span class="skill-tag">Word Embeddings</span></div></div>
-        <div class="skill-category"><div class="skill-icon">✨</div><h3>Generative AI & Agentic AI</h3><div class="skill-tags"><span class="skill-tag">Large Language Models (LLM)</span><span class="skill-tag">Prompt Engineering</span><span class="skill-tag">RAG Pipelines</span><span class="skill-tag">LangChain</span><span class="skill-tag">LlamaIndex</span><span class="skill-tag">Agentic AI</span><span class="skill-tag">Multi-Agent Systems</span><span class="skill-tag">AI-based Chatbot Building</span><span class="skill-tag">Vector Databases (ChromaDB, Pinecone, FAISS)</span><span class="skill-tag">Groq API</span><span class="skill-tag">OpenAI API</span><span class="skill-tag">Hugging Face</span></div></div>
-        <div class="skill-category"><div class="skill-icon">👁️</div><h3>Computer Vision</h3><div class="skill-tags"><span class="skill-tag">Computer Vision</span><span class="skill-tag">OpenCV</span><span class="skill-tag">Object Detection</span><span class="skill-tag">Image Processing</span></div></div>
-        <div class="skill-category"><div class="skill-icon">🗂️</div><h3>Data Engineering & Big Data</h3><div class="skill-tags"><span class="skill-tag">Data Pipelines</span><span class="skill-tag">ETL/ELT Processes</span><span class="skill-tag">Data Cleaning</span><span class="skill-tag">Data Transformation</span><span class="skill-tag">Data Warehousing</span><span class="skill-tag">Structured & Unstructured Data Processing</span><span class="skill-tag">API Integration</span><span class="skill-tag">Apache Spark</span><span class="skill-tag">Apache Kafka</span><span class="skill-tag">Apache Airflow</span><span class="skill-tag">Hadoop</span><span class="skill-tag">Pig</span></div></div>
-        <div class="skill-category"><div class="skill-icon">☁️</div><h3>Cloud & MLOps</h3><div class="skill-tags"><span class="skill-tag">AWS</span><span class="skill-tag">Microsoft Azure</span><span class="skill-tag">Google Cloud Platform (GCP)</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes (basics)</span><span class="skill-tag">MLflow</span><span class="skill-tag">Model Monitoring</span><span class="skill-tag">CI/CD Pipelines</span><span class="skill-tag">MLOps</span></div></div>
-        <div class="skill-category"><div class="skill-icon">🗄️</div><h3>Databases</h3><div class="skill-tags"><span class="skill-tag">SQL</span><span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">SQLite</span><span class="skill-tag">MongoDB (NoSQL)</span><span class="skill-tag">Vector Databases</span></div></div>
-        <div class="skill-category"><div class="skill-icon">🔧</div><h3>Frameworks & Libraries</h3><div class="skill-tags"><span class="skill-tag">Scikit-learn</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">PyTorch</span><span class="skill-tag">Hugging Face</span><span class="skill-tag">spaCy</span><span class="skill-tag">NLTK</span><span class="skill-tag">OpenCV</span><span class="skill-tag">FastAPI</span><span class="skill-tag">Flask</span><span class="skill-tag">MERN Stack</span></div></div>
-        <div class="skill-category"><div class="skill-icon">📊</div><h3>Data Visualization & Analysis</h3><div class="skill-tags"><span class="skill-tag">Power BI</span><span class="skill-tag">Tableau</span><span class="skill-tag">Excel</span><span class="skill-tag">Exploratory Data Analysis (EDA)</span><span class="skill-tag">Statistical Analysis</span><span class="skill-tag">Probability & Hypothesis Testing</span></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true"><i class="fas fa-code"></i></div><h3>Programming & Software Engineering</h3><div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">R</span><span class="skill-tag">DBMS</span><span class="skill-tag">DSA</span><span class="skill-tag">OOP</span><span class="skill-tag">REST API Design</span><span class="skill-tag">Git/GitHub</span><span class="skill-tag">Version Control</span><span class="skill-tag">Agile/Scrum</span><span class="skill-tag">Unit Testing</span><span class="skill-tag">CI/CD</span><span class="skill-tag">System Design Basics</span><span class="skill-tag">Software Design & Documentation</span></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true"><i class="fas fa-brain"></i></div><h3>Machine Learning</h3><div class="skill-tags"><span class="skill-tag">Supervised Learning</span><span class="skill-tag">Unsupervised Learning</span><span class="skill-tag">Regression</span><span class="skill-tag">Classification</span><span class="skill-tag">Clustering</span><span class="skill-tag">Feature Engineering</span><span class="skill-tag">Model Training</span><span class="skill-tag">Model Evaluation</span><span class="skill-tag">Ensemble Methods</span><span class="skill-tag">A/B Testing</span><span class="skill-tag">Model Deployment</span><span class="skill-tag">Hyperparameter Tuning</span></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true"><i class="fas fa-network-wired"></i></div><h3>Deep Learning</h3><div class="skill-tags"><span class="skill-tag">Neural Networks</span><span class="skill-tag">CNN</span><span class="skill-tag">RNN</span><span class="skill-tag">LSTM</span><span class="skill-tag">GANs</span><span class="skill-tag">Transformer Models</span><span class="skill-tag">Transfer Learning</span></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true"><i class="fas fa-language"></i></div><h3>Natural Language Processing</h3><div class="skill-tags"><span class="skill-tag">Text Preprocessing</span><span class="skill-tag">Tokenization</span><span class="skill-tag">TF-IDF</span><span class="skill-tag">Named Entity Recognition</span><span class="skill-tag">Sentiment Analysis</span><span class="skill-tag">Text Classification</span><span class="skill-tag">Text Summarization</span><span class="skill-tag">Word Embeddings</span></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true"><i class="fas fa-wand-magic-sparkles"></i></div><h3>Generative AI & Agentic AI</h3><div class="skill-tags"><span class="skill-tag">Large Language Models (LLM)</span><span class="skill-tag">Prompt Engineering</span><span class="skill-tag">RAG Pipelines</span><span class="skill-tag">LangChain</span><span class="skill-tag">LlamaIndex</span><span class="skill-tag">Agentic AI</span><span class="skill-tag">Multi-Agent Systems</span><span class="skill-tag">AI-based Chatbot Building</span><span class="skill-tag">Vector Databases (ChromaDB, Pinecone, FAISS)</span><span class="skill-tag">Groq API</span><span class="skill-tag">OpenAI API</span><span class="skill-tag">Hugging Face</span></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true"><i class="fas fa-eye"></i></div><h3>Computer Vision</h3><div class="skill-tags"><span class="skill-tag">Computer Vision</span><span class="skill-tag">OpenCV</span><span class="skill-tag">Object Detection</span><span class="skill-tag">Image Processing</span></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true"><i class="fas fa-layer-group"></i></div><h3>Data Engineering & Big Data</h3><div class="skill-tags"><span class="skill-tag">Data Pipelines</span><span class="skill-tag">ETL/ELT Processes</span><span class="skill-tag">Data Cleaning</span><span class="skill-tag">Data Transformation</span><span class="skill-tag">Data Warehousing</span><span class="skill-tag">Structured & Unstructured Data Processing</span><span class="skill-tag">API Integration</span><span class="skill-tag">Apache Spark</span><span class="skill-tag">Apache Kafka</span><span class="skill-tag">Apache Airflow</span><span class="skill-tag">Hadoop</span><span class="skill-tag">Pig</span></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true"><i class="fas fa-cloud"></i></div><h3>Cloud & MLOps</h3><div class="skill-tags"><span class="skill-tag">AWS</span><span class="skill-tag">Microsoft Azure</span><span class="skill-tag">Google Cloud Platform (GCP)</span><span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes (basics)</span><span class="skill-tag">MLflow</span><span class="skill-tag">Model Monitoring</span><span class="skill-tag">CI/CD Pipelines</span><span class="skill-tag">MLOps</span></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true"><i class="fas fa-database"></i></div><h3>Databases</h3><div class="skill-tags"><span class="skill-tag">SQL</span><span class="skill-tag">MySQL</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">SQLite</span><span class="skill-tag">MongoDB (NoSQL)</span><span class="skill-tag">Vector Databases</span></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true"><i class="fas fa-gears"></i></div><h3>Frameworks & Libraries</h3><div class="skill-tags"><span class="skill-tag">Scikit-learn</span><span class="skill-tag">TensorFlow</span><span class="skill-tag">PyTorch</span><span class="skill-tag">Hugging Face</span><span class="skill-tag">spaCy</span><span class="skill-tag">NLTK</span><span class="skill-tag">OpenCV</span><span class="skill-tag">FastAPI</span><span class="skill-tag">Flask</span><span class="skill-tag">MERN Stack</span></div></div>
+        <div class="skill-category"><div class="skill-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></div><h3>Data Visualization & Analysis</h3><div class="skill-tags"><span class="skill-tag">Power BI</span><span class="skill-tag">Tableau</span><span class="skill-tag">Excel</span><span class="skill-tag">Exploratory Data Analysis (EDA)</span><span class="skill-tag">Statistical Analysis</span><span class="skill-tag">Probability & Hypothesis Testing</span></div></div>
     </div>
 </section>
 
@@ -869,23 +894,23 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
     <div class="projects-grid" id="projectsGrid">
 
         <!-- 1. Multi-Agent RAG -->
-        <div class="project-card cat-genai" data-category="genai">
+        <div class="project-card cat-genai" data-category="genai" style="--card-accent:#a78bfa">
             <div class="project-banner b-blue">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#00D9FF;left:20%;top:10%;"></div>
                 <div class="banner-glow" style="background:#8B5CF6;right:20%;bottom:10%;"></div>
                 <div class="banner-icon">🤖</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art1" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art1)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-brain"></i> AGENTIC AI / RAG</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-genai">GenAI · RAG · Multi-Agent</span>
                     <div class="project-status"><span class="status-dot dot-done"></span>Complete</div>
                 </div>
                 <h3 class="project-title">Multi-Agent RAG System (website)</h3>
-                <p class="project-description">Enterprise-grade Retrieval-Augmented Generation system with a 3-agent pipeline — Retriever, Verifier, and Generator — working in tandem to ensure every response is grounded in verified sources. Eliminates hallucinations entirely and maintains full citation traceability on every output.</p>
+                <p class="project-description">Enterprise-grade Retrieval-Augmented Generation system with a 3-agent pipeline — Retriever, Verifier, and Generator — working in tandem to ensure every response is grounded in verified sources. Designed to reduce hallucinations and improve citation traceability.</p>
                 <div class="project-metrics">
-                    <span class="metric"><i class="fas fa-check-double"></i> 100% Citation Coverage</span>
-                    <span class="metric"><i class="fas fa-shield-alt"></i> Zero Hallucinations</span>
+                    <span class="metric"><i class="fas fa-check-double"></i> Citation Tracking</span>
+                    <span class="metric"><i class="fas fa-shield-alt"></i> Hallucination Checks</span>
                     <span class="metric"><i class="fas fa-network-wired"></i> 3-Agent Pipeline</span>
                     <span class="metric"><i class="fas fa-building"></i> Enterprise-Grade</span>
                 </div>
@@ -898,12 +923,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 2.  HealthAI (website) — Intelligent Medical Assistant -->
-        <div class="project-card cat-cv" data-category="cv">
+        <div class="project-card cat-cv" data-category="cv" style="--card-accent:#38bdf8">
             <div class="project-banner b-purple">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#8B5CF6;left:30%;top:20%;"></div>
                 <div class="banner-icon">🎨</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art2)"/><g fill="none" stroke="currentColor"><rect x="110" y="35" width="100" height="100" rx="15"/><rect x="125" y="50" width="70" height="70" rx="8"/><path d="M80 85H240M160 20V150" opacity=".4"/><circle cx="160" cy="85" r="24"/></g></svg><span class="project-art-label"><i class="fas fa-eye"></i> COMPUTER VISION</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-cv">GenerativeAI · JavaScript ·  Groq llama-3.3-70b-versatile</span>
@@ -923,13 +948,13 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 3. Transport Demand Prediction — CAPSTONE FEATURED -->
-        <div class="project-card cat-ml featured" data-category="ml">
+        <div class="project-card cat-ml featured" data-category="ml" style="--card-accent:#34d399">
             <div class="project-banner b-red">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#f5576c;left:20%;top:10%;"></div>
                 <div class="banner-glow" style="background:#f093fb;right:20%;bottom:10%;"></div>
                 <div class="banner-icon">🚍</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art3" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art3)"/><g fill="none" stroke="currentColor"><path d="M55 130H265M55 130V25" opacity=".5"/><path d="M55 116 Q100 120 120 90 T180 65 T265 30" stroke-width="3"/><path d="M55 122 Q120 85 165 105 T265 65" opacity=".5"/></g></svg><span class="project-art-label"><i class="fas fa-chart-line"></i> MACHINE LEARNING</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-ml">ML · Regression · Capstone ⭐</span>
@@ -951,12 +976,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 4. QuickPark - efficent slotbooking and traffic insights (APP) -->
-        <div class="project-card cat-cv" data-category="cv">
+        <div class="project-card cat-cv" data-category="cv" style="--card-accent:#38bdf8">
             <div class="project-banner b-pink">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#FF006E;left:30%;top:20%;"></div>
                 <div class="banner-icon">🚗</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art4" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art4)"/><g fill="none" stroke="currentColor"><rect x="110" y="35" width="100" height="100" rx="15"/><rect x="125" y="50" width="70" height="70" rx="8"/><path d="M80 85H240M160 20V150" opacity=".4"/><circle cx="160" cy="85" r="24"/></g></svg><span class="project-art-label"><i class="fas fa-eye"></i> COMPUTER VISION</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-cv">Computer Vision · ANPR . Android application</span>
@@ -976,12 +1001,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 5. Soil Analysis Expert System -->
-        <div class="project-card cat-ml" data-category="ml">
+        <div class="project-card cat-ml" data-category="ml" style="--card-accent:#34d399">
             <div class="project-banner b-lime">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#43e97b;left:30%;top:20%;"></div>
                 <div class="banner-icon">🌱</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art5" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art5)"/><g fill="none" stroke="currentColor"><path d="M55 130H265M55 130V25" opacity=".5"/><path d="M55 116 Q100 120 120 90 T180 65 T265 30" stroke-width="3"/><path d="M55 122 Q120 85 165 105 T265 65" opacity=".5"/></g></svg><span class="project-art-label"><i class="fas fa-chart-line"></i> MACHINE LEARNING</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-ml">ML · AgriTech · Expert System ⭐</span>
@@ -1001,12 +1026,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 6. GenAI Mapper (website) - integrated platform for academic research intelligence -->
-        <div class="project-card cat-fs" data-category="fs">
+        <div class="project-card cat-fs" data-category="fs" style="--card-accent:#fb7185">
             <div class="project-banner b-gold">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#FFD700;left:25%;top:15%;"></div>
                 <div class="banner-icon">🗺️</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art6" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art6)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-code"></i> FULL STACK AI</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-fs">Full-Stack · GenAI · Knowledge Graphs</span>
@@ -1026,12 +1051,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 7. Image Inpainting GANs -->
-        <div class="project-card cat-cv" data-category="cv">
+        <div class="project-card cat-cv" data-category="cv" style="--card-accent:#38bdf8">
             <div class="project-banner b-purple">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#8B5CF6;left:30%;top:20%;"></div>
                 <div class="banner-icon">🎨</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art7" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art7)"/><g fill="none" stroke="currentColor"><rect x="110" y="35" width="100" height="100" rx="15"/><rect x="125" y="50" width="70" height="70" rx="8"/><path d="M80 85H240M160 20V150" opacity=".4"/><circle cx="160" cy="85" r="24"/></g></svg><span class="project-art-label"><i class="fas fa-eye"></i> COMPUTER VISION</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-cv">Deep Learning · GANs · CV</span>
@@ -1051,12 +1076,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 8. ML Lab Experiments -->
-        <div class="project-card cat-ml" data-category="ml">
+        <div class="project-card cat-ml" data-category="ml" style="--card-accent:#34d399">
             <div class="project-banner b-slate">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#667eea;left:30%;top:20%;"></div>
                 <div class="banner-icon">🧪</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art8" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art8)"/><g fill="none" stroke="currentColor"><path d="M55 130H265M55 130V25" opacity=".5"/><path d="M55 116 Q100 120 120 90 T180 65 T265 30" stroke-width="3"/><path d="M55 122 Q120 85 165 105 T265 65" opacity=".5"/></g></svg><span class="project-art-label"><i class="fas fa-chart-line"></i> MACHINE LEARNING</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-ml">ML Lab · Academic · Coursework</span>
@@ -1076,12 +1101,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 9. CodeMentor AI  - website-->
-        <div class="project-card cat-genai" data-category="genai">
+        <div class="project-card cat-genai" data-category="genai" style="--card-accent:#a78bfa">
             <div class="project-banner b-teal">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#00D9FF;left:30%;top:20%;"></div>
                 <div class="banner-icon">💡</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art9" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art9)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-brain"></i> AGENTIC AI / RAG</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-genai">AI Assistant · LLMs · Live</span>
@@ -1102,12 +1127,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 10. LU Decomposition -->
-        <div class="project-card cat-math" data-category="math">
+        <div class="project-card cat-math" data-category="math" style="--card-accent:#fbbf24">
             <div class="project-banner b-indigo">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#6366f1;left:30%;top:20%;"></div>
                 <div class="banner-icon">🧮</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art10" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art10)"/><g fill="none" stroke="currentColor"><path d="M55 130H265M55 130V25" opacity=".5"/><path d="M55 116 Q100 120 120 90 T180 65 T265 30" stroke-width="3"/><path d="M55 122 Q120 85 165 105 T265 65" opacity=".5"/></g></svg><span class="project-art-label"><i class="fas fa-square-root-variable"></i> APPLIED MATHEMATICS</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-math">Numerical Methods · Linear Algebra</span>
@@ -1127,12 +1152,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 11. Disaster Prediction Twitter -->
-        <div class="project-card cat-nlp" data-category="nlp">
+        <div class="project-card cat-nlp" data-category="nlp" style="--card-accent:#f472b6">
             <div class="project-banner b-green">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#43e97b;left:30%;top:20%;"></div>
                 <div class="banner-icon">🌪️</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art11" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art11)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-language"></i> LANGUAGE INTELLIGENCE</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-nlp">NLP · Classification · Social Media</span>
@@ -1152,12 +1177,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 12. Ride-Sharing Analytics -->
-        <div class="project-card cat-ml" data-category="ml">
+        <div class="project-card cat-ml" data-category="ml" style="--card-accent:#34d399">
             <div class="project-banner b-indigo">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#667eea;left:30%;top:20%;"></div>
                 <div class="banner-icon">📊</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art12" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art12)"/><g fill="none" stroke="currentColor"><path d="M55 130H265M55 130V25" opacity=".5"/><path d="M55 116 Q100 120 120 90 T180 65 T265 30" stroke-width="3"/><path d="M55 122 Q120 85 165 105 T265 65" opacity=".5"/></g></svg><span class="project-art-label"><i class="fas fa-chart-line"></i> MACHINE LEARNING</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-ml">EDA · Clustering · Analytics</span>
@@ -1177,12 +1202,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 13. Twitter Sentiment Analysis -->
-        <div class="project-card cat-nlp" data-category="nlp">
+        <div class="project-card cat-nlp" data-category="nlp" style="--card-accent:#f472b6">
             <div class="project-banner b-teal">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#38f9d7;left:30%;top:20%;"></div>
                 <div class="banner-icon">💬</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art13" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art13)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-language"></i> LANGUAGE INTELLIGENCE</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-nlp">NLP · Sentiment · Internship</span>
@@ -1202,12 +1227,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 14. AI Customer Support Chatbot — ZeAI Soft (NEW) -->
-        <div class="project-card cat-genai" data-category="genai">
+        <div class="project-card cat-genai" data-category="genai" style="--card-accent:#a78bfa">
             <div class="project-banner b-blue">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#00D9FF;left:25%;top:15%;"></div>
                 <div class="banner-icon">💬</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art14" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art14)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-brain"></i> AGENTIC AI / RAG</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-genai">GenAI · RAG · ZeAI Soft</span>
@@ -1228,12 +1253,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 15. E-commerce Support Resolution Agent -->
-        <div class="project-card cat-genai" data-category="genai">
+        <div class="project-card cat-genai" data-category="genai" style="--card-accent:#a78bfa">
             <div class="project-banner b-teal">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#00D9FF;left:30%;top:20%;"></div>
                 <div class="banner-icon">🛍️</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art15" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art15)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-brain"></i> AGENTIC AI / RAG</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-genai">GenAI · Multi-Agent · Support</span>
@@ -1249,13 +1274,13 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 16. AI Bug Detection Agent (NEW) -->
-        <div class="project-card cat-genai" data-category="genai">
+        <div class="project-card cat-genai" data-category="genai" style="--card-accent:#a78bfa">
             <div class="project-banner b-slate">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#00D9FF;left:30%;top:20%;"></div>
                 <div class="banner-glow" style="background:#43e97b;right:20%;bottom:10%;"></div>
                 <div class="banner-icon">🐞</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art16" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art16)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-brain"></i> AGENTIC AI / RAG</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-genai">GenAI · Code Review · Security</span>
@@ -1275,12 +1300,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 17. QueryMind — Natural Language SQL Agent (NEW) -->
-        <div class="project-card cat-genai" data-category="genai">
+        <div class="project-card cat-genai" data-category="genai" style="--card-accent:#a78bfa">
             <div class="project-banner b-purple">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#8B5CF6;left:25%;top:15%;"></div>
                 <div class="banner-icon">🧠</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art17" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art17)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-brain"></i> AGENTIC AI / RAG</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-genai">GenAI · Agentic AI · SQL</span>
@@ -1300,12 +1325,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 18. Tiger vs Jaguar Image Classification -->
-        <div class="project-card cat-cv" data-category="cv">
+        <div class="project-card cat-cv" data-category="cv" style="--card-accent:#38bdf8">
             <div class="project-banner b-lime">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#43e97b;left:30%;top:20%;"></div>
                 <div class="banner-icon">🐯</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art18" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art18)"/><g fill="none" stroke="currentColor"><rect x="110" y="35" width="100" height="100" rx="15"/><rect x="125" y="50" width="70" height="70" rx="8"/><path d="M80 85H240M160 20V150" opacity=".4"/><circle cx="160" cy="85" r="24"/></g></svg><span class="project-art-label"><i class="fas fa-eye"></i> COMPUTER VISION</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-cv">Deep Learning · CNN · Classification</span>
@@ -1321,12 +1346,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 19. Burger Billing System -->
-        <div class="project-card cat-fs" data-category="fs">
+        <div class="project-card cat-fs" data-category="fs" style="--card-accent:#fb7185">
             <div class="project-banner b-gold">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#FFD700;left:25%;top:15%;"></div>
                 <div class="banner-icon">🍔</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art19" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art19)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-code"></i> FULL STACK AI</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-fs">Full-Stack · Python · Automation</span>
@@ -1342,12 +1367,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 20. DocMind AI — Document Intelligence Platform (NEW) -->
-        <div class="project-card cat-genai" data-category="genai">
+        <div class="project-card cat-genai" data-category="genai" style="--card-accent:#a78bfa">
             <div class="project-banner b-teal">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#00D9FF;left:30%;top:20%;"></div>
                 <div class="banner-icon">📄</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art20" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art20)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-brain"></i> AGENTIC AI / RAG</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-genai">GenAI · Document Intelligence</span>
@@ -1367,12 +1392,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 21. AI-Driven Breast Cancer Detection -->
-        <div class="project-card cat-cv" data-category="cv">
+        <div class="project-card cat-cv" data-category="cv" style="--card-accent:#38bdf8">
             <div class="project-banner b-green">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#43e97b;left:30%;top:20%;"></div>
                 <div class="banner-icon">🏥</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art21" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art21)"/><g fill="none" stroke="currentColor"><rect x="110" y="35" width="100" height="100" rx="15"/><rect x="125" y="50" width="70" height="70" rx="8"/><path d="M80 85H240M160 20V150" opacity=".4"/><circle cx="160" cy="85" r="24"/></g></svg><span class="project-art-label"><i class="fas fa-eye"></i> COMPUTER VISION</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-cv">Healthcare · XGBoost · ML</span>
@@ -1388,12 +1413,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 22. NLP Experiments -->
-        <div class="project-card cat-nlp" data-category="nlp">
+        <div class="project-card cat-nlp" data-category="nlp" style="--card-accent:#f472b6">
             <div class="project-banner b-purple">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#8B5CF6;left:30%;top:20%;"></div>
                 <div class="banner-icon">📚</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art22" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art22)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-language"></i> LANGUAGE INTELLIGENCE</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-nlp">NLP · Experiments · Academic</span>
@@ -1409,12 +1434,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 23. Project PDF Facts Analyzer -->
-        <div class="project-card cat-fs" data-category="fs">
+        <div class="project-card cat-fs" data-category="fs" style="--card-accent:#fb7185">
             <div class="project-banner b-teal">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#00D9FF;left:30%;top:20%;"></div>
                 <div class="banner-icon">📄</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art23" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art23)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-code"></i> FULL STACK AI</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-fs">Full-Stack · PDF · AI</span>
@@ -1430,12 +1455,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 24. SmartMart AI Enterprise (NEW) -->
-        <div class="project-card cat-fs" data-category="fs">
+        <div class="project-card cat-fs" data-category="fs" style="--card-accent:#fb7185">
             <div class="project-banner b-gold">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#FFD700;left:25%;top:15%;"></div>
                 <div class="banner-icon">🛒</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art24" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art24)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-code"></i> FULL STACK AI</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-fs">Full-Stack · Dashboard · Enterprise</span>
@@ -1451,12 +1476,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 25. DisasterIntel (NEW) -->
-        <div class="project-card cat-fs" data-category="fs">
+        <div class="project-card cat-fs" data-category="fs" style="--card-accent:#fb7185">
             <div class="project-banner b-red">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#f5576c;left:20%;top:10%;"></div>
                 <div class="banner-icon">🌊</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art25" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art25)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-code"></i> FULL STACK AI</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-fs">Full-Stack · Disaster Management</span>
@@ -1475,12 +1500,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 26. AgriAI — Plant Disease Diagnosis (NEW) -->
-        <div class="project-card cat-cv" data-category="cv">
+        <div class="project-card cat-cv" data-category="cv" style="--card-accent:#38bdf8">
             <div class="project-banner b-lime">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#43e97b;left:30%;top:20%;"></div>
                 <div class="banner-icon">🌿</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art26" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art26)"/><g fill="none" stroke="currentColor"><rect x="110" y="35" width="100" height="100" rx="15"/><rect x="125" y="50" width="70" height="70" rx="8"/><path d="M80 85H240M160 20V150" opacity=".4"/><circle cx="160" cy="85" r="24"/></g></svg><span class="project-art-label"><i class="fas fa-eye"></i> COMPUTER VISION</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-cv">Computer Vision · AgriTech · Vision AI</span>
@@ -1496,12 +1521,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 27. Autism Assessment Tool (NEW) -->
-        <div class="project-card cat-ml" data-category="ml">
+        <div class="project-card cat-ml" data-category="ml" style="--card-accent:#34d399">
             <div class="project-banner b-purple">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#8B5CF6;left:30%;top:20%;"></div>
                 <div class="banner-icon">🧩</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art27" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art27)"/><g fill="none" stroke="currentColor"><path d="M55 130H265M55 130V25" opacity=".5"/><path d="M55 116 Q100 120 120 90 T180 65 T265 30" stroke-width="3"/><path d="M55 122 Q120 85 165 105 T265 65" opacity=".5"/></g></svg><span class="project-art-label"><i class="fas fa-chart-line"></i> MACHINE LEARNING</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-ml">ML · Healthcare · Assessment</span>
@@ -1517,12 +1542,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 28. ProjectVault (NEW) -->
-        <div class="project-card cat-genai" data-category="genai">
+        <div class="project-card cat-genai" data-category="genai" style="--card-accent:#a78bfa">
             <div class="project-banner b-indigo">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#6366f1;left:30%;top:20%;"></div>
                 <div class="banner-icon">🗄️</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art28" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art28)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-brain"></i> AGENTIC AI / RAG</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-genai">GenAI · EdTech · Full-Stack</span>
@@ -1542,12 +1567,12 @@ nav{background:#090909e8;border-bottom:1px solid #ffffff18}.logo{background:none
         </div>
 
         <!-- 29. Prompt AI Optimizer (NEW) -->
-        <div class="project-card cat-genai" data-category="genai">
+        <div class="project-card cat-genai" data-category="genai" style="--card-accent:#a78bfa">
             <div class="project-banner b-pink">
                 <div class="banner-pattern"></div>
                 <div class="banner-glow" style="background:#FF006E;left:30%;top:20%;"></div>
                 <div class="banner-icon">🪄</div>
-            </div>
+            <svg class="project-art" viewBox="0 0 320 170" aria-hidden="true" style="color:#e7f1ff"><defs><pattern id="art29" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" opacity=".12"/></pattern></defs><rect width="320" height="170" fill="url(#art29)"/><g class="orbit" fill="none" stroke="currentColor"><ellipse cx="160" cy="85" rx="94" ry="38"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(60 160 85)"/><ellipse cx="160" cy="85" rx="94" ry="38" transform="rotate(120 160 85)"/><circle cx="254" cy="85" r="5" fill="currentColor"/><circle cx="66" cy="85" r="4" fill="currentColor"/></g><circle class="pulse-node" cx="160" cy="85" r="19" fill="currentColor" opacity=".8"/></svg><span class="project-art-label"><i class="fas fa-brain"></i> AGENTIC AI / RAG</span></div>
             <div class="project-body">
                 <div class="project-meta">
                     <span class="project-category-tag tag-genai">GenAI · Prompt Engineering · React</span>
@@ -2197,7 +2222,7 @@ const canvas=document.querySelector('#neural-sphere');if(!canvas)return;const ct
 let w=0,h=0,angle=.4,frame=0,visible=true;
 const nodes=Array.from({length:72},(_,i)=>{const y=1-2*(i+.5)/72;const r=Math.sqrt(1-y*y),a=i*2.399963;return [Math.cos(a)*r,y,Math.sin(a)*r]});
 const links=[];nodes.forEach((a,i)=>nodes.forEach((b,j)=>{if(j>i&&Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.48)links.push([i,j])}));
-function paint(){ctx.clearRect(0,0,w,h);const scale=Math.min(w,h)*.34,c=Math.cos(angle),s=Math.sin(angle);const p=nodes.map(([x,y,z])=>{const X=x*c-z*s,Z=x*s+z*c,Y=y*.94-Z*.34,D=y*.34+Z*.94,k=3/(3-D);return [w/2+X*scale*k,h*.46+Y*scale*k,D,k]});links.forEach(([i,j])=>{const a=p[i],b=p[j];ctx.strokeStyle='rgba(214,250,121,'+(.10+.22*((a[2]+b[2]+2)/4))+')';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()});p.sort((a,b)=>a[2]-b[2]).forEach(a=>{ctx.fillStyle=a[2]>.15?'#d6fa79':'#82965b';ctx.globalAlpha=.35+.65*(a[2]+1)/2;ctx.beginPath();ctx.arc(a[0],a[1],2*a[3],0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1}
+function paint(){ctx.clearRect(0,0,w,h);const scale=Math.min(w,h)*.34,c=Math.cos(angle),s=Math.sin(angle);const p=nodes.map(([x,y,z])=>{const X=x*c-z*s,Z=x*s+z*c,Y=y*.94-Z*.34,D=y*.34+Z*.94,k=3/(3-D);return [w/2+X*scale*k,h*.46+Y*scale*k,D,k]});links.forEach(([i,j])=>{const a=p[i],b=p[j];ctx.strokeStyle='rgba(109,231,255,'+(.10+.22*((a[2]+b[2]+2)/4))+')';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()});p.sort((a,b)=>a[2]-b[2]).forEach(a=>{ctx.fillStyle=a[2]>.15?'#65e5ff':'#c4a6ff';ctx.globalAlpha=.35+.65*(a[2]+1)/2;ctx.beginPath();ctx.arc(a[0],a[1],2*a[3],0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1}
 function loop(){frame=0;if(!visible||document.hidden||reduced.matches)return;angle+=.007;paint();frame=requestAnimationFrame(loop)}
 function sync(){cancelAnimationFrame(frame);frame=0;paint();if(visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(loop)}
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);sync()}
